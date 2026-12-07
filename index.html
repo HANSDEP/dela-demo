@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lotte · Klantenservice (demo voor DELA)</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#007fa4;--blue-dark:#004c62;--blue-soft:#e5f2f6;--purple:#480e66;--ink:#1f2a30;--line:#dfe7ea;--muted:#5d6b72}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#fff;color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif}
+  button{font-family:inherit}
+
+  .demobar{position:sticky;top:0;z-index:30;background:#111;color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px;font-size:13px;flex-wrap:wrap}
+  .demobar b{color:#7fd0e6}
+  .demobar .ghost{margin-left:auto;background:#fff;color:#111;border:0;border-radius:8px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer}
+
+  header{display:flex;align-items:center;gap:28px;padding:14px 32px;border-bottom:1px solid var(--line)}
+  .logo{height:44px;width:auto;display:block}
+  nav{display:flex;gap:22px;font-weight:600;font-size:16px;color:var(--blue-dark)}
+  .melden{margin-left:auto;background:var(--purple);color:#fff;border-radius:6px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+  .mijn{font-weight:600;font-size:15px;color:var(--blue-dark);white-space:nowrap}
+
+  .hero{background:var(--blue);color:#fff;padding:52px 32px 60px}
+  .hero-inner{max-width:1080px;margin:0 auto}
+  .hero h1{font-family:Merriweather,Georgia,serif;font-weight:700;font-size:clamp(28px,4.4vw,42px);margin:0 0 14px;line-height:1.2}
+  .hero p{font-size:19px;max-width:560px;margin:0 0 28px;line-height:1.5}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .cta button{border:0;border-radius:6px;padding:14px 24px;font-weight:700;font-size:16px;cursor:pointer}
+  .cta .primary{background:#fff;color:var(--blue-dark)}
+  .cta .secondary{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+
+  section{max-width:1080px;margin:40px auto;padding:0 32px}
+  h2{font-family:Merriweather,Georgia,serif;font-size:24px;font-weight:700;margin:0 0 8px;color:var(--blue-dark)}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:16px;line-height:1.5}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .klant{border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:6px;font-size:15px}
+  .klant b{font-size:17px}
+  .klant .code{font-weight:700;color:var(--blue)}
+  .klant .sit{color:var(--muted);line-height:1.4}
+  .klant q{font-style:italic;line-height:1.4}
+  .klant .then{color:var(--muted);font-size:14px;line-height:1.4}
+  .klant button{margin-top:auto;align-self:flex-start;border:0;border-radius:6px;background:var(--blue-soft);color:var(--blue-dark);font-weight:700;padding:9px 14px;cursor:pointer}
+  .klant button:hover{background:#cce6ed}
+  .klant.rouw{border-color:#d9cce3}
+  .klant.rouw .code{color:var(--purple)}
+  .tip{background:var(--blue-soft);border-radius:10px;padding:16px 18px;font-size:15px;line-height:1.5;color:#33434a}
+  footer{border-top:1px solid var(--line);padding:22px 32px;color:var(--muted);font-size:13px;text-align:center}
+
+  .phone-backdrop{position:fixed;inset:0;z-index:40;background:rgba(10,10,10,.45);display:none;align-items:center;justify-content:center;padding:16px}
+  .phone-backdrop.open{display:flex}
+  .phone{position:relative;width:min(360px,100%);height:min(620px,calc(100vh - 32px));border-radius:34px;overflow:hidden;background:#111;box-shadow:0 30px 80px rgba(0,0,0,.45);border:8px solid #222}
+  .phone iframe{width:100%;height:100%;border:0;display:block}
+  .phone-close{position:absolute;top:10px;right:12px;z-index:2;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px;cursor:pointer}
+  @media (max-width:760px){nav,.mijn{display:none}}
+</style>
+</head>
+<body>
+
+<div class="demobar">
+  <span><b>Demo</b> · Lotte, digitale collega van de Klantenservice. Fictieve leden, polissen en premies. Niet de echte DELA-website.</span>
+  <button class="ghost" id="reset">Opnieuw beginnen</button>
+</div>
+
+<header>
+  <img class="logo" src="dela-logo.png" alt="DELA voor elkaar">
+  <nav><span>Uitvaart</span><span>Verzekeringen</span><span>Inspiratie</span><span>Service en Contact</span></nav>
+  <span class="melden">Overlijden melden: 088 335 35 35</span>
+  <span class="mijn">Mijn DELA</span>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Goedendag, ik ben Lotte.<br>Waarmee kan ik u helpen?</h1>
+    <p>Meld een overlijden, schrijf uw kindje bij op de polis of vraag waarom uw premie verandert. Typ uw vraag of bel me gewoon, dag en nacht.</p>
+    <div class="cta">
+      <button class="primary" id="open-chat">Chat met Lotte</button>
+      <button class="secondary" id="call">Bel Lotte</button>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2>Probeer het met een van deze leden</h2>
+  <p class="sub">Kopieer de vraag en plak hem in de chat, of zeg hem aan de telefoon. Lotte zoekt de polis op met postcode en huisnummer.</p>
+  <div class="cards">
+    <div class="klant rouw">
+      <b>Ellen van den Heuvel</b><span class="code">dochter van Jan, 5622 AB 7, Eindhoven</span>
+      <span class="sit">Haar vader Jan (85) is vannacht thuis overleden. Hij was al sinds 1966 lid en heeft zijn wensen vastgelegd.</span>
+      <q>Mijn vader is vannacht thuis overleden. Wat moet ik nu doen?</q>
+      <span class="then">Daarna: "Laat maar terugbellen. Hij heet Jan van den Heuvel, 5622 AB 7. Mijn nummer is 06 12345678."</span>
+      <button data-copy="Mijn vader is vannacht thuis overleden. Wat moet ik nu doen?">Kopieer vraag</button>
+    </div>
+    <div class="klant">
+      <b>Sanne Peeters</b><span class="code">5612 AB 8, Eindhoven</span>
+      <span class="sit">Polis met partner Tim en zoon Finn (3). Op 28 november kregen ze een dochter.</span>
+      <q>We hebben een dochter gekregen, Noor. Kan ze bij ons op de polis?</q>
+      <span class="then">Daarna: "Ja graag" en Lotte schrijft Noor bij.</span>
+      <button data-copy="We hebben op 28 november een dochter gekregen, Noor. Kan ze bij ons op de polis? Onze postcode en huisnummer: 5612 AB 8.">Kopieer vraag</button>
+    </div>
+    <div class="klant">
+      <b>Mark de Bruijn</b><span class="code">5038 KL 41, Tilburg</span>
+      <span class="sit">Polis met Petra en zoon Daan, die in januari 25 wordt en op zichzelf woont.</span>
+      <q>Ik kreeg een brief dat mijn premie omhoog gaat. Hoe kan dat?</q>
+      <span class="then">Daarna: "Laat Daan zelf maar een polis nemen, daan.debruijn@voorbeeld.nl".</span>
+      <button data-copy="Ik kreeg een brief dat mijn premie omhoog gaat. Hoe kan dat? Postcode en huisnummer: 5038 KL 41.">Kopieer vraag</button>
+    </div>
+    <div class="klant">
+      <b>Ingrid Smits</b><span class="code">6211 AB 20, Maastricht</span>
+      <span class="sit">Legde net haar wensen uitgebreider vast: koffietafel voor 80 mensen en een assieraad voor haar dochters.</span>
+      <q>Is mijn geldbedrag genoeg voor mijn wensen?</q>
+      <span class="then">Daarna: "Maak er maar 3.000 euro van" en Lotte rekent het uit.</span>
+      <button data-copy="Ik heb mijn uitvaartwensen net uitgebreider vastgelegd. Is het geldbedrag op mijn polis daar genoeg voor? Postcode en huisnummer: 6211 AB 20.">Kopieer vraag</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="tip"><b>Ook mooi om te vragen</b>: "Wat gebeurt er als mijn familie later een andere uitvaartondernemer kiest?" of "Hoe leg ik mijn wensen vast?". <b>Aan de telefoon</b>: noem de postcode cijfer voor cijfer ("vijf zes één twee, A B, acht"). Verstaat Lotte hem verkeerd, dan leest ze terug wat ze hoorde.</div>
+</section>
+
+<footer>Demo van Neople. Alle leden, adressen, polissen en premies zijn verzonnen. Telefoonnummers en regels komen van dela.nl.</footer>
+
+<div class="phone-backdrop" id="phone" aria-hidden="true">
+  <div class="phone" role="dialog" aria-label="Bellen met Lotte">
+    <button class="phone-close" id="phone-close" aria-label="Ophangen">×</button>
+    <iframe id="phone-frame" title="Bellen met Lotte" allow="microphone; autoplay; camera"></iframe>
+  </div>
+</div>
+
+<script>
+  var KEY = 'wk_tmwuYV5Y0adXq1x0j2TkSJ';
+  var BASE = 'https://chat.endpoints.neople-chat.cloud.goog';
+
+  // ?nieuw=1 starts over: forget the widget's chat.
+  (function () {
+    var u = new URL(location.href);
+    if (u.searchParams.get('nieuw') === '1') {
+      try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('nc') === 0) localStorage.removeItem(k); }); } catch (e) {}
+      try { sessionStorage.clear(); } catch (e) {}
+      u.searchParams.delete('nieuw');
+      history.replaceState(null, '', u);
+    }
+  })();
+  window.NeopleChat = window.NeopleChat || { q: [] };
+  ['open','close','toggle','identify','setContext','on','shutdown'].forEach(function (m) {
+    if (!window.NeopleChat[m]) window.NeopleChat[m] = function () { window.NeopleChat.q.push([m].concat([].slice.call(arguments))); };
+  });
+  (function () {
+    var s = document.createElement('script');
+    s.src = BASE + '/v1/widget.js'; s.async = true;
+    s.setAttribute('data-widget', KEY); s.setAttribute('data-language', 'nl');
+    document.head.appendChild(s);
+  })();
+</script>
+<script>
+  document.getElementById('reset').onclick = function () {
+    try { window.NeopleChat.shutdown(); } catch (e) {}
+    setTimeout(function () { var u = new URL(location.href); u.searchParams.set('nieuw', '1'); location.assign(u); }, 300);
+  };
+  document.getElementById('open-chat').onclick = function () { window.NeopleChat.open(); };
+  var phone = document.getElementById('phone'), frame = document.getElementById('phone-frame');
+  document.getElementById('call').onclick = function () {
+    try { window.NeopleChat.close(); } catch (e) {}
+    frame.src = BASE + '/p/' + KEY + '?lang=nl&autostart=1';
+    phone.classList.add('open'); phone.setAttribute('aria-hidden', 'false');
+  };
+  function hangUp() { frame.src = 'about:blank'; phone.classList.remove('open'); phone.setAttribute('aria-hidden', 'true'); }
+  document.getElementById('phone-close').onclick = hangUp;
+  phone.addEventListener('click', function (e) { if (e.target === phone) hangUp(); });
+  document.querySelectorAll('[data-copy]').forEach(function (b) { b.onclick = function () {
+    var t = b.getAttribute('data-copy');
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'Gekopieerd, plak in de chat'; }, function () { prompt('Kopieer deze vraag:', t); });
+    setTimeout(function () { b.textContent = 'Kopieer vraag'; }, 2500);
+  }; });
+</script>
+</body>
+</html>
